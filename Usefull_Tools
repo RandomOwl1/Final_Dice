@@ -1,0 +1,25 @@
+def clear_console():
+    os.system('cls' if os.name == 'nt' else 'clear')
+
+
+
+def blank():
+	print("")
+
+
+def loading_animation():
+    for _ in range(3):
+        for char in ['|', '/', '-', '\\']:
+            sys.stdout.write(f'\rLoading {char}')
+            sys.stdout.flush()
+            time.sleep(0.3)
+
+
+LINE_UP = '\033[1A'
+LINE_CLEAR = '\x1b[2K'
+
+
+def say(text, pause=0.8):
+    slow_print(text)
+    print()
+    time.sleep(pause)
